@@ -1,6 +1,9 @@
 import csv
 import re
 import sys
+import os
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 def generate_report(cv_txt, job_txt):
     load_skills = load_skills_func()
@@ -27,7 +30,7 @@ def load_skills_func():
     skills = []
 
     try:
-        with open("skills.csv") as file:
+        with open(os.path.join(BASE_DIR, "skills.csv")) as file:
             reader = csv.DictReader(file)
             for read in reader:
                 skills.append(read["skill"].lower().strip())
