@@ -1,0 +1,111 @@
+:root {
+    --bg: #1F3A2E;
+    --text: #F3EBD3;
+    --accent: #E0B458;
+    --line: #48604F;
+    --match: #BFD8A8;
+    --missing: #F0A58A;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.6;
+    padding: 40px 16px;
+}
+
+main { max-width: 900px; margin: 0 auto; }
+
+header {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 20px;
+    margin-bottom: 32px;
+}
+
+h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; }
+h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); color: var(--accent); }
+h2 { font-size: 1.2rem; margin-bottom: 12px; }
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+    gap: 20px;
+}
+
+label { display: block; font-weight: 600; margin-bottom: 8px; }
+
+textarea {
+    width: 100%;
+    min-height: 280px;
+    padding: 14px;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font: inherit;
+    resize: vertical;
+}
+
+textarea::placeholder { color: var(--text); opacity: 0.5; }
+textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
+
+.button {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 12px 28px;
+    background: var(--accent);
+    color: var(--bg);
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button:hover { background: transparent; color: var(--accent); }
+.button:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+.score {
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 32px;
+    border-radius: 50%;
+    background: conic-gradient(var(--accent) calc(var(--value) * 1%), var(--line) 0);
+    display: grid;
+    place-items: center;
+}
+
+.score div {
+    width: 148px;
+    height: 148px;
+    border-radius: 50%;
+    background: var(--bg);
+    display: grid;
+    place-content: center;
+    text-align: center;
+}
+
+.score strong { font-size: 2.6rem; color: var(--accent); line-height: 1.1; }
+
+.card {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+
+.chips li {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 14px;
+}
+
+.match h2 { color: var(--match); }
+.match li { border-color: var(--match); color: var(--match); }
+.missing h2 { color: var(--missing); }
+.missing li { border-color: var(--missing); color: var(--missing); }

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Match Report</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <!-- Function for repeating cards -->
+
+    {% macro skill_card(title, skills, empty, kind="") %}
+    <section class="card {{ kind }}">
+      <h2>{{ title }} ({{ skills|length }})</h2>
+      {% if skills %}
+      <ul class="chips">
+        {% for skill in skills %}
+        <li>{{ skill }}</li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p>{{ empty }}</p>
+      {% endif %}
+    </section>
+    {% endmacro %}
+
+    <main>
+      <header>
+        <h1>Match Report</h1>
+      </header>
+
+      <div class="score" style="--value: {{ score }}">
+        <div>
+          <strong>{{ score }}%</strong>
+          <span>match</span>
+        </div>
+      </div>
+
+      <!-- data for function -->
+      <div class="grid">
+        {{ skill_card("Matching skills", matching, "No matching skills found.","match") }} 
+        {{ skill_card("Missing skills", missing, "No missing skills found.", "missing") }} 
+        {{ skill_card("Skills in your CV", cv_skills, "No listed skills found in your CV.") }} 
+        {{ skill_card("Skills in the job", job_skills, "No listed skills found in the job description.") }}
+      </div>
+
+      <a class="button" href="{{ url_for('index') }}">Check another</a>
+    </main>
+  </body>
+</html>

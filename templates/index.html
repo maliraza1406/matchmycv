@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume–Job Match Checker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main>
+        <header>
+            <h1>Resume–Job Match Checker</h1>
+            <p>Paste a job description and your CV. See which skills match.</p>
+        </header>
+
+        <form action="{{ url_for('report') }}" method="post">
+            <div class="grid">
+                <div>
+                    <label for="job">Job description</label>
+                    <textarea id="job" name="job" placeholder="Paste the job description here" required></textarea>
+                </div>
+                <div>
+                    <label for="cv">Your CV</label>
+                    <textarea id="cv" name="cv" placeholder="Paste your CV text here" required></textarea>
+                </div>
+            </div>
+            <button class="button" type="submit">Check match</button>
+        </form>
+    </main>
+</body>
+</html>
